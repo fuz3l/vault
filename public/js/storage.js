@@ -97,13 +97,14 @@ export async function listFiles() {
  * Get a signed URL for downloading a file
  * @param {string} filePath - Path to the file in storage
  * @param {number} expiresIn - URL expiration time in seconds (default: 3600)
+ * @param {string} [downloadName] - Optional filename hint to force download
  * @returns {Promise<{success: boolean, url?: string, error?: string}>} Download URL result
  */
-export async function getDownloadUrl(filePath, expiresIn = 3600) {
+export async function getDownloadUrl(filePath, expiresIn = 3600, downloadName) {
   try {
     const { data, error } = await supabase.storage
       .from(BUCKET_NAME)
-      .createSignedUrl(filePath, expiresIn);
+      .createSignedUrl(filePath, expiresIn, downloadName ? { download: downloadName } : undefined);
 
     if (error) {
       return { success: false, error: error.message };

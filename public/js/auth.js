@@ -71,7 +71,8 @@ export async function login(email, password) {
  */
 export async function logout() {
   await supabase.auth.signOut();
-  window.location.href = '/index.html';
+  // Use clean URL for production (Netlify will route /login to /index.html)
+  window.location.href = '/login';
 }
 
 /**
@@ -83,7 +84,7 @@ export async function requireAdmin() {
   const session = await getSession();
   
   if (!session) {
-    window.location.href = '/index.html';
+    window.location.href = '/login';
     return;
   }
 
